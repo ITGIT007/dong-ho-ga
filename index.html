@@ -2,17 +2,17 @@
 <html lang="vi">
 <head>
 <meta charset="UTF-8">
-<meta name="build" content="ca6ec35f83d9">
+<meta name="build" content="87c9dbb9deb4">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-<meta name="theme-color" content="#2b2420">
+<meta name="theme-color" content="#4fc3f7">
 <title>Đồng Hồ Ga Tàu – Xem Giờ Cho Tàu Chạy</title>
 <meta name="description" content="Game trí tuệ: làm trưởng ga, kéo kim đồng hồ đúng giờ để tàu xuất phát. Học xem giờ đúng, giờ rưỡi, giờ kém, và tính thời gian tàu chạy. Chơi bằng bàn tay qua camera hoặc chuột/chạm.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&display=swap&subset=vietnamese" rel="stylesheet">
 <style>
-  :root { --a:#ffb74d; --c1:#3e3029; --c2:#241b16; --bd:#140e0a; --pill:rgba(36,27,22,.82); }
+  :root { --a:#ffb74d; --c1:#e64a19; --c2:#bf360c; --bd:#5d1a06; --pill:rgba(191,54,12,.88); }
   * { box-sizing:border-box; }
-  html, body { margin:0; height:100%; overflow:hidden; background:#2b2420; color:#fff; font-family:"Baloo 2","Segoe UI", system-ui, -apple-system, Roboto, sans-serif; overscroll-behavior:none; -webkit-user-select:none; user-select:none; -webkit-tap-highlight-color:transparent; }
+  html, body { margin:0; height:100%; overflow:hidden; background:#4fc3f7; color:#fff; font-family:"Baloo 2","Segoe UI", system-ui, -apple-system, Roboto, sans-serif; overscroll-behavior:none; -webkit-user-select:none; user-select:none; -webkit-tap-highlight-color:transparent; }
   #game { position:fixed; inset:0; display:block; touch-action:none; }
   .hidden { display:none !important; }
   #hud { position:fixed; left:0; right:0; top:0; padding:max(8px, env(safe-area-inset-top)) 10px 8px; display:flex; justify-content:space-between; align-items:flex-start; gap:8px; pointer-events:none; z-index:2; }
@@ -766,7 +766,7 @@ const GAME = {
     for (const p of train.smoke) { p.y -= 30 * U * dt; p.x -= 20 * U * dt; p.r += 14 * U * dt; p.life -= dt * 0.7; } train.smoke = train.smoke.filter(p => p.life > 0);
   },
   draw(c, t) {
-    if (!lv) { c.fillStyle = '#2b2420'; c.fillRect(0, 0, W, H); return; } if (!bgCv) buildBg(); c.drawImage(bgCv, 0, 0, W, H);
+    if (!lv) { c.fillStyle = '#4fc3f7'; c.fillRect(0, 0, W, H); return; } if (!bgCv) buildBg(); c.drawImage(bgCv, 0, 0, W, H);
     drawBoard(c, t); drawClock(c, t); drawTrain(c, t);
     // nút xuất phát
     const b = BTN, on = train.st === 'idle' && !won, dy = press * 4 * U; c.fillStyle = INK; roundRect(c, b.x, b.y + Math.max(5, 6 * U), b.w, b.h, b.h / 2); c.fill();
